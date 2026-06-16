@@ -49,9 +49,9 @@ npm run dev
 
 CallMeBot es gratuito y no requiere cuenta de negocio. Cada miembro hace esto **una sola vez**:
 
-1. Guardar el contacto `+34 644 59 78 25` como "CallMeBot" en WhatsApp
-2. Enviarle el mensaje: `I allow callmebot to send me messages`
-3. Recibirán su API key personal por WhatsApp en segundos
+1. Guardar el contacto `+34 621 371 153` en el teléfono
+2. Enviarle por WhatsApp: `I allow callmebot to send me messages`
+3. Recibirán su API key en un mensaje de WhatsApp (puede tardar hasta 2 minutos)
 4. Ingresar esa API key en el perfil del miembro en la app
 
 El resumen semanal se envía automáticamente **todos los lunes a las 9 AM** vía Vercel Cron.

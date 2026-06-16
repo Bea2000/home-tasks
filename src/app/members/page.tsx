@@ -102,7 +102,7 @@ export default function MembersPage() {
             </Button>
           </div>
           <p className="text-xs text-muted-foreground">
-            El resumen se envía automáticamente todos los lunes a las 9 AM.
+            El resumen se envía automáticamente todos los lunes a las 9 AM. Para configurar WhatsApp, cada miembro debe guardar el contacto <strong>+34 621 371 153</strong> y enviarle el mensaje <em>I allow callmebot to send me messages</em>.
           </p>
         </div>
       )}

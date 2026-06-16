@@ -116,9 +116,9 @@ export function MemberForm({ open, onClose, onSuccess, member }: MemberFormProps
                 ¿Cómo obtener tu API key gratis?
               </p>
               <ol className="text-xs text-muted-foreground space-y-0.5 list-decimal list-inside">
-                <li>Guardá el contacto <strong>+34 644 59 78 25</strong> como &quot;CallMeBot&quot;</li>
-                <li>Enviáles el mensaje: <em>I allow callmebot to send me messages</em></li>
-                <li>Recibirás tu API key por WhatsApp en segundos</li>
+                <li>Guardá el contacto <strong>+34 621 371 153</strong> en tu teléfono</li>
+                <li>Enviáles por WhatsApp: <em>I allow callmebot to send me messages</em></li>
+                <li>Recibirás tu API key por WhatsApp (puede tardar hasta 2 min)</li>
               </ol>
             </div>
           </div>
