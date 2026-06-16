@@ -1,0 +1,16 @@
+{
+  "name": "Home Tasks",
+  "short_name": "HomeTasks",
+  "description": "Gestión de tareas del hogar",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAFAF8",
+  "theme_color": "#7C6AFA",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "any",
+      "type": "image/x-icon"
+    }
+  ]
+}

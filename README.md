@@ -1,36 +1,97 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Home Tasks 🏠
 
-## Getting Started
+Aplicación de gestión de tareas del hogar con sistema de puntos, métricas y resumen semanal por WhatsApp.
 
-First, run the development server:
+## Stack
+
+- **Next.js 16** (App Router, TypeScript)
+- **Supabase** (PostgreSQL)
+- **Tailwind CSS v4** + shadcn/ui (Base UI)
+- **CallMeBot** para WhatsApp gratuito
+- **Vercel Cron** para resumen semanal automático
+- **Recharts** para métricas
+
+## Setup
+
+### 1. Clonar y instalar
+
+```bash
+npm install
+```
+
+### 2. Variables de entorno
+
+Copiá `.env.local` y completá con tus datos de Supabase:
+
+```bash
+NEXT_PUBLIC_SUPABASE_URL=https://tu-proyecto.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=tu-anon-key
+CRON_SECRET=genera-un-string-aleatorio-seguro
+```
+
+### 3. Aplicar la migración de base de datos
+
+En el dashboard de Supabase, abrí el **SQL Editor** y ejecutá el contenido de:
+
+```
+supabase/migrations/001_initial.sql
+```
+
+### 4. Correr en desarrollo
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## WhatsApp — Configuración por miembro
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+CallMeBot es gratuito y no requiere cuenta de negocio. Cada miembro hace esto **una sola vez**:
 
-## Learn More
+1. Guardar el contacto `+34 644 59 78 25` como "CallMeBot" en WhatsApp
+2. Enviarle el mensaje: `I allow callmebot to send me messages`
+3. Recibirán su API key personal por WhatsApp en segundos
+4. Ingresar esa API key en el perfil del miembro en la app
 
-To learn more about Next.js, take a look at the following resources:
+El resumen semanal se envía automáticamente **todos los lunes a las 9 AM** vía Vercel Cron.
+También se puede enviar manualmente desde la página de Miembros.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deploy en Vercel
 
-## Deploy on Vercel
+1. Conectá el repo en [vercel.com](https://vercel.com)
+2. Agregá las variables de entorno (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `CRON_SECRET`)
+3. El cron job se configura automáticamente via `vercel.json`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Estructura del proyecto
+
+```
+src/
+  app/                    # Pages (App Router)
+    api/                  # API routes
+    tasks/                # Página de tareas
+    members/              # Página de miembros
+    history/              # Historial
+    metrics/              # Métricas y analytics
+  components/
+    layout/               # BottomNav, PageHeader
+    tasks/                # TaskCard, TaskForm
+    members/              # MemberCard, MemberForm
+    dashboard/            # WeekMonthSummary, QuickComplete
+    history/              # CompletionItem
+    metrics/              # PointsChart, TaskFrequencyList
+    ui/                   # shadcn primitives
+  lib/
+    supabase/             # Clientes browser y server
+    whatsapp.ts           # CallMeBot integration
+    utils.ts              # Helpers de fecha y formato
+  types/
+    index.ts              # Member, Task, TaskCompletion, MetricsResult
+supabase/
+  migrations/
+    001_initial.sql       # Schema inicial
+```
