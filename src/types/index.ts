@@ -34,10 +34,16 @@ export type PointsByDayRow = Record<string, number | string>;
 
 export interface MetricsResult {
   points_by_day: PointsByDayRow[];
-  task_frequency: {
-    task: Task;
-    count: number;
-    total_points: number;
-  }[];
   members: Member[];
+  by_member: {
+    member: Member;
+    count: number;
+    points: number;
+  }[];
+  tasks_last_done: {
+    task: Task;
+    last_completed_at: string | null;
+  }[];
+  total_completions: number;
+  total_points: number;
 }

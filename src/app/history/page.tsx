@@ -40,6 +40,20 @@ export default function HistoryPage() {
     fetchPage(completions.length);
   }
 
+  function handleUpdated(updated: TaskCompletion) {
+    setCompletions((prev) =>
+      [...prev.map((c) => (c.id === updated.id ? updated : c))].sort(
+        (a, b) =>
+          new Date(b.completed_at).getTime() -
+          new Date(a.completed_at).getTime()
+      )
+    );
+  }
+
+  function handleDeleted(id: string) {
+    setCompletions((prev) => prev.filter((c) => c.id !== id));
+  }
+
   return (
     <>
       <PageHeader title="Historial" subtitle="Todas las tareas completadas" />
@@ -63,6 +77,9 @@ export default function HistoryPage() {
                 key={completion.id}
                 completion={completion}
                 showDate
+                editable
+                onUpdated={handleUpdated}
+                onDeleted={handleDeleted}
               />
             ))}
           </div>

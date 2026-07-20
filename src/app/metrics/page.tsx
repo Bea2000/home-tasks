@@ -7,9 +7,9 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { PointsChart } from "@/components/metrics/PointsChart";
-import { TaskFrequencyList } from "@/components/metrics/TaskFrequencyList";
+import { StaleTasksList } from "@/components/metrics/StaleTasksList";
 import { MetricsResult } from "@/types";
-import { toISODateString, getMonthRange } from "@/lib/utils";
+import { toISODateString, getMonthRange, formatPoints } from "@/lib/utils";
 
 function getDefaultRange() {
   const { from, to } = getMonthRange();
@@ -43,11 +43,6 @@ export default function MetricsPage() {
   function handleApply() {
     fetchMetrics(from, to);
   }
-
-  const totalPoints = metrics?.task_frequency.reduce(
-    (sum, t) => sum + t.total_points,
-    0
-  ) ?? 0;
 
   return (
     <>
@@ -100,16 +95,56 @@ export default function MetricsPage() {
           {/* Summary */}
           <div className="grid grid-cols-2 gap-3 mb-5">
             <div className="bg-white rounded-2xl p-4 shadow-sm border border-border text-center">
-              <p className="text-2xl font-bold text-primary">{totalPoints}</p>
+              <p className="text-2xl font-bold text-primary">
+                {metrics?.total_points ?? 0}
+              </p>
               <p className="text-xs text-muted-foreground mt-0.5">puntos totales</p>
             </div>
             <div className="bg-white rounded-2xl p-4 shadow-sm border border-border text-center">
               <p className="text-2xl font-bold text-primary">
-                {metrics?.task_frequency.reduce((s, t) => s + t.count, 0) ?? 0}
+                {metrics?.total_completions ?? 0}
               </p>
               <p className="text-xs text-muted-foreground mt-0.5">tareas completadas</p>
             </div>
           </div>
+
+          {/* By member */}
+          {metrics && metrics.by_member.length > 0 && (
+            <div className="mb-5">
+              <h2 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide mb-3">
+                Por participante
+              </h2>
+              <div className="bg-white rounded-2xl shadow-sm border border-border overflow-hidden">
+                {metrics.by_member.map(({ member, count, points }, idx) => (
+                  <div
+                    key={member.id}
+                    className={`flex items-center justify-between gap-3 px-4 py-3 ${
+                      idx < metrics.by_member.length - 1
+                        ? "border-b border-border"
+                        : ""
+                    }`}
+                  >
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-semibold text-sm flex-shrink-0">
+                        {member.name.charAt(0).toUpperCase()}
+                      </div>
+                      <span className="text-sm font-medium truncate">
+                        {member.name}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-2 flex-shrink-0">
+                      <span className="text-xs text-muted-foreground">
+                        {count} {count === 1 ? "tarea" : "tareas"}
+                      </span>
+                      <span className="text-xs font-semibold text-primary bg-primary/10 px-2 py-0.5 rounded-full">
+                        {formatPoints(points)}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Points chart */}
           {metrics && metrics.members.length > 0 && (
@@ -121,12 +156,12 @@ export default function MetricsPage() {
             </div>
           )}
 
-          {/* Task frequency */}
+          {/* Stale tasks */}
           <div>
             <h2 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide mb-3">
-              Frecuencia de tareas
+              Última vez hechas
             </h2>
-            <TaskFrequencyList items={metrics?.task_frequency ?? []} />
+            <StaleTasksList items={metrics?.tasks_last_done ?? []} />
           </div>
         </>
       )}

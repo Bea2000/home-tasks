@@ -36,6 +36,10 @@ export function formatDate(date: string | Date): string {
   return format(new Date(date), "d MMM yyyy", { locale: es });
 }
 
+export function formatDateTime(date: string | Date): string {
+  return format(new Date(date), "d MMM yyyy · HH:mm", { locale: es });
+}
+
 export function formatTimeAgo(date: string | Date): string {
   return formatDistanceToNow(new Date(date), { addSuffix: true, locale: es });
 }
